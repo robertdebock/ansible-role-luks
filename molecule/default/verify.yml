@@ -2,8 +2,16 @@
 - name: Verify
   hosts: all
   become: true
-  gather_facts: false
+  gather_facts: true
 
   tasks:
-    - name: Do something
-      ansible.builtin.setup:
+    - name: Gather package facts
+      ansible.builtin.package_facts:
+
+    - name: Check that systemd-cryptsetup is installed on Debian 13 and later
+      ansible.builtin.assert:
+        that:
+          - "'systemd-cryptsetup' in ansible_facts['packages']"
+      when:
+        - ansible_facts['distribution'] == 'Debian'
+        - ansible_facts['distribution_major_version'] is version('13', '>=')
