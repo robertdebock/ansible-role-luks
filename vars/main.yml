@@ -10,6 +10,10 @@ _luks_requirements:
     - cryptsetup
     - cracklib
     - util-linux
+  Archlinux:
+    - cryptsetup
+    - cracklib
+    - util-linux
   Debian:
     - cryptsetup
     - cracklib-runtime
